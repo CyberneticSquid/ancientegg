@@ -1,6 +1,5 @@
 package io.github.cyberneticsquid.ancientegg.mixin;
 
-import io.github.cyberneticsquid.ancientegg.access.IBrushableBlockMixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
@@ -23,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BrushableBlock.class)
-public abstract class BrushableBlockMixin extends BaseEntityBlock implements Fallable, IBrushableBlockMixin {
+public abstract class BrushableBlockMixin extends BaseEntityBlock implements Fallable {
     @Shadow @Final private Block turnsInto;
 
     @Unique
@@ -58,10 +57,5 @@ public abstract class BrushableBlockMixin extends BaseEntityBlock implements Fal
         if (!level.isClientSide) {
             level.setBlock(pos, this.turnsInto.defaultBlockState(), 3);
         }
-    }
-
-    @Unique
-    public DirectionProperty ancientegg$getFacing() {
-        return ancientegg$FACING;
     }
 }

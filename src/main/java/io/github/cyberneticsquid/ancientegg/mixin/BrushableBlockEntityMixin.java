@@ -1,6 +1,5 @@
 package io.github.cyberneticsquid.ancientegg.mixin;
 
-import io.github.cyberneticsquid.ancientegg.access.IBrushableBlockMixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,9 +37,8 @@ public abstract class BrushableBlockEntityMixin extends BlockEntity {
             failureChance += 0.07;
             this.coolDownEndsAtTick = gameTime + 5L;
         }
-        // "Good Lord, what is happening in there!?"
-        // (It's a workaround for not being able to have a `public static final` field in my mixin)
-        Direction facing = this.getBlockState().getValue(((IBrushableBlockMixin) this.getBlockState().getBlock()).ancientegg$getFacing());
+
+        Direction facing = this.getBlockState().getValue(BlockStateProperties.FACING);
         if (direction != facing) {
             failureChance += 0.03;
         }
