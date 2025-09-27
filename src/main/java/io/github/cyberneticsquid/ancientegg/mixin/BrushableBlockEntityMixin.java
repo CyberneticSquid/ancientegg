@@ -42,17 +42,17 @@ public abstract class BrushableBlockEntityMixin extends BlockEntity {
     // Hopefully, injects inside the if statement that checks cooldownEndsAtTick and level
     @Inject(method = "brush", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/BrushableBlockEntity;unpackLootTable(Lnet/minecraft/world/entity/player/Player;)V"))
     private void onBrush(long gameTime, Player player, Direction direction, CallbackInfoReturnable<Boolean> cir) {
-        double failureChance = 0.0;
+        float failureChance = 0.0f;
         if (player.getUseItem().getItem() instanceof ShovelItem) {
-            failureChance += 0.07;
+            failureChance += 0.07f;
             this.coolDownEndsAtTick = gameTime + 5L;
         }
 
         Direction facing = this.getBlockState().getValue(BlockStateProperties.FACING);
         if (direction != facing) {
-            failureChance += 0.03;
+            failureChance += 0.03f;
         }
-        if (Math.random() < failureChance) {
+        if (this.level != null && this.level.random.nextFloat() < failureChance) {
             this.item = ItemStack.EMPTY;
             this.lootTable = null;
             this.setChanged();
