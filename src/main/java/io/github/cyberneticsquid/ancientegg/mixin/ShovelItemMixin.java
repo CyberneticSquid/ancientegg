@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// I'm going to be honest this isn't very good code. Mostly haphazardly shoved-in code from BrushItem
+// Adds brush functionality to the shovel. Mostly haphazardly shoved-in from BrushItem.
 @Mixin(ShovelItem.class)
 public abstract class ShovelItemMixin extends DiggerItem {
     @Unique

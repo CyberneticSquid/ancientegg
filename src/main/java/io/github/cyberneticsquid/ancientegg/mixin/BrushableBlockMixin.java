@@ -35,6 +35,7 @@ public abstract class BrushableBlockMixin extends BaseEntityBlock implements Fal
         super(a);
     }
 
+    // Adds a FACING property to the BrushableBlock
     @Redirect(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/BrushableBlock;registerDefaultState(Lnet/minecraft/world/level/block/state/BlockState;)V"))
     private void onInit(BrushableBlock instance, BlockState blockState) {
         this.registerDefaultState(this.stateDefinition.any().setValue(DUSTED, Integer.valueOf(0)).setValue(ancientegg$FACING, Direction.UP));
@@ -45,6 +46,7 @@ public abstract class BrushableBlockMixin extends BaseEntityBlock implements Fal
         builder.add(DUSTED, ancientegg$FACING);
     }
 
+    // Lose the chance at loot if stepped on without sneaking...
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         if (!entity.isSteppingCarefully()) {
@@ -52,6 +54,7 @@ public abstract class BrushableBlockMixin extends BaseEntityBlock implements Fal
         }
     }
 
+    // ...or attacked
     @Override
     public void attack(BlockState state, Level level, BlockPos pos, Player player) {
         if (!level.isClientSide) {

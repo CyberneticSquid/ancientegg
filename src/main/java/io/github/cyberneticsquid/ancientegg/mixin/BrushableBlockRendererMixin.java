@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(BrushableBlockRenderer.class)
 public abstract class BrushableBlockRendererMixin implements BlockEntityRenderer<BrushableBlockEntity> {
+    // Ensure item will always be poking out
     @ModifyVariable(method = "render(Lnet/minecraft/world/level/block/entity/BrushableBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
             at = @At("STORE"), ordinal = 2)
     private int onRender1(int i) {
